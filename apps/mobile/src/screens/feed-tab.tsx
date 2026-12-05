@@ -7,7 +7,6 @@ import {
   Text,
   View,
   type LayoutChangeEvent,
-  type ViewToken,
 } from 'react-native';
 
 import { FeedVideo } from '@/components/feed-video';
@@ -18,6 +17,9 @@ import { errorMessage } from '@/lib/format';
 import type { VideoCard } from '@/lib/types';
 
 const PAGE_SIZE = 8;
+
+// What the list tells us about each video as it scrolls into or out of view.
+type Showing = { item: unknown; isViewable: boolean };
 
 // A video counts as "the one on screen" once most of it is showing.
 const viewabilityConfig = { itemVisiblePercentThreshold: 60 };
@@ -94,7 +96,7 @@ export function FeedTab({ active }: { active: boolean }) {
     }
   };
 
-  const onViewableItemsChanged = useCallback(({ viewableItems }: { viewableItems: ViewToken[] }) => {
+  const onViewableItemsChanged = useCallback(({ viewableItems }: { viewableItems: Showing[] }) => {
     const showing = viewableItems.find((token) => token.isViewable);
     if (showing) setCurrentId((showing.item as VideoCard).id);
   }, []);
