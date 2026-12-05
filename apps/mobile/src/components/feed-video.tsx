@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Colors, Spacing } from '@/constants/theme';
 import { deleteVideo, fileUrl, setLiked, setVideoStatus } from '@/lib/api';
@@ -31,6 +31,8 @@ export function FeedVideo({ video, active, height }: FeedVideoProps) {
   const [firstFrameShown, setFirstFrameShown] = useState(false);
   const [liked, setLikedState] = useState(video.liked);
   const [likeCount, setLikeCount] = useState(video.like_count);
+  // Browsers only let a video start by itself if it is silent, so the web version starts muted.
+  const [muted, setMuted] = useState(Platform.OS === 'web');
 
   // Scrolling away and back starts the video playing again.
   if (wasActive !== active) {
@@ -40,6 +42,7 @@ export function FeedVideo({ video, active, height }: FeedVideoProps) {
 
   const player = useVideoPlayer(fileUrl(video.storage_path), (created) => {
     created.loop = true;
+    created.muted = Platform.OS === 'web';
   });
   const { status } = useEvent(player, 'statusChange', { status: player.status });
 
@@ -50,6 +53,10 @@ export function FeedVideo({ video, active, height }: FeedVideoProps) {
       player.pause();
     }
   }, [active, paused, player]);
+
+  useEffect(() => {
+    player.muted = muted;
+  }, [muted, player]);
 
   const toggleLike = async () => {
     if (!myId) return;
@@ -138,6 +145,7 @@ export function FeedVideo({ video, active, height }: FeedVideoProps) {
             contentFit="cover"
             nativeControls={false}
             surfaceType="textureView"
+            playsInline
             onFirstFrameRender={() => setFirstFrameShown(true)}
           />
           {!firstFrameShown && thumbnail && (
@@ -158,6 +166,16 @@ export function FeedVideo({ video, active, height }: FeedVideoProps) {
           <Text style={[styles.heart, liked && { color: Colors.dark.accent }]}>{liked ? '♥' : '♡'}</Text>
           <Text style={styles.sideCount}>{compactCount(likeCount)}</Text>
         </Pressable>
+        {Platform.OS === 'web' && (
+          <Pressable
+            onPress={() => setMuted((value) => !value)}
+            hitSlop={10}
+            style={styles.sideButton}
+            accessibilityLabel={muted ? 'Turn sound on' : 'Turn sound off'}>
+            <Text style={styles.sound}>{muted ? '🔇' : '🔊'}</Text>
+            <Text style={styles.sideCount}>{muted ? 'Sound' : 'On'}</Text>
+          </Pressable>
+        )}
         <Pressable onPress={openMenu} hitSlop={10} style={styles.sideButton} accessibilityLabel="More options">
           <Text style={styles.more}>•••</Text>
         </Pressable>
@@ -255,6 +273,10 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: 600,
     ...shadow,
+  },
+  sound: {
+    fontSize: 26,
+    lineHeight: 32,
   },
   more: {
     color: '#ffffff',

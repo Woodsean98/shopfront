@@ -1,5 +1,4 @@
 import * as ImagePicker from 'expo-image-picker';
-import * as VideoThumbnails from 'expo-video-thumbnails';
 import { Platform } from 'react-native';
 
 import { supabase } from '@/lib/supabase';
@@ -76,6 +75,8 @@ export async function uploadVideo(
   let thumbnailPath: string | null = null;
   if (Platform.OS !== 'web') {
     try {
+      // Loaded only on phones: this package has no web version.
+      const VideoThumbnails = await import('expo-video-thumbnails');
       const thumbnail = await VideoThumbnails.getThumbnailAsync(video.uri, { time: 500, quality: 0.6 });
       const picture = await (await fetch(thumbnail.uri)).arrayBuffer();
       const path = `${userId}/${stamp}.jpg`;

@@ -1,0 +1,104 @@
+# Runs on every push. It installs the app's packages, type-checks the code and
+# builds the web version. If that all works, the web version is published to the
+# gh-pages branch, which GitHub Pages serves at https://woodsean98.github.io/shopfront/
+# A short report of each run is saved to the ci-logs branch.
+name: Check and web preview
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # These two are safe to publish: they are the public address and public key of the database.
+      EXPO_PUBLIC_SUPABASE_URL: https://qplywmslelksujqsipgo.supabase.co
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_GMOORAK8yL_1i5PMxg9KlA_8DOPnnbl
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install, type-check and build the web version
+        id: build
+        working-directory: apps/mobile
+        run: |
+          set +e
+          report="$RUNNER_TEMP/report.txt"
+          {
+            echo "commit: $GITHUB_SHA"
+            echo "branch: $GITHUB_REF_NAME"
+            echo "date: $(date -u)"
+          } > "$report"
+          status=0
+
+          # Runs one stage, keeps the end of its output, and remembers if it failed.
+          stage() {
+            required="$1"; name="$2"; shift 2
+            { echo ""; echo "===== $name ====="; } >> "$report"
+            "$@" > "$RUNNER_TEMP/stage.log" 2>&1
+            code=$?
+            tail -n 200 "$RUNNER_TEMP/stage.log" >> "$report"
+            echo "----- $name exit code: $code -----" >> "$report"
+            if [ "$code" -ne 0 ] && [ "$required" = "required" ]; then status=1; fi
+          }
+
+          stage required install npm install --no-audit --no-fund
+          if [ "$status" -eq 0 ]; then
+            # The same file Expo creates on a developer's machine, so the type-check sees Expo's types.
+            printf '/// <reference types="expo/types" />\n' > expo-env.d.ts
+            stage optional versions npx expo install --check
+            stage required typecheck npx tsc --noEmit
+            stage required web-build npx expo export -p web
+          fi
+
+          echo "" >> "$report"
+          if [ "$status" -eq 0 ]; then echo "RESULT: PASSED" >> "$report"; else echo "RESULT: FAILED" >> "$report"; fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          cat "$report"
+
+      - name: Save the report to the ci-logs branch
+        if: always()
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/logs" && cd "$RUNNER_TEMP/logs"
+          cp "$RUNNER_TEMP/report.txt" report.txt 2>/dev/null || echo "No report was produced." > report.txt
+          git init -q -b ci-logs
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Report for $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-logs
+
+      - name: Publish the web preview
+        if: steps.build.outputs.status == '0'
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/site"
+          cp -a apps/mobile/dist/. "$RUNNER_TEMP/site/"
+          cd "$RUNNER_TEMP/site"
+          # Lets links to any page inside the app open the app, and stops GitHub hiding Expo's _expo folder.
+          cp index.html 404.html
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Web preview for $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+
+      - name: Fail the run if a check failed
+        if: steps.build.outputs.status != '0'
+        run: exit 1

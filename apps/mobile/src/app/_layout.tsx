@@ -4,8 +4,10 @@ import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { AuthProvider, useAuth } from '@/lib/auth';
+import { installWebAlerts } from '@/lib/web-alerts';
 
 SplashScreen.preventAutoHideAsync();
+installWebAlerts();
 
 function AppStack() {
   const { loading, session, profile } = useAuth();
