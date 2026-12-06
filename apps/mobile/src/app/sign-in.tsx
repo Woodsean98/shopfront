@@ -1,9 +1,9 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { TermsSheet } from '@/components/terms-sheet';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -15,6 +15,7 @@ export default function SignInScreen() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState<'sign-in' | 'sign-up' | null>(null);
   const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in');
+  const [showTerms, setShowTerms] = useState(false);
 
   const signIn = async () => {
     setBusy('sign-in');
@@ -76,9 +77,10 @@ export default function SignInScreen() {
             </>
           )}
 
-          <ThemedText type="linkPrimary" style={styles.terms} onPress={() => router.push('/terms')}>
+          <ThemedText type="linkPrimary" style={styles.terms} onPress={() => setShowTerms(true)}>
             Rules and terms
           </ThemedText>
+          <TermsSheet visible={showTerms} onClose={() => setShowTerms(false)} />
         </KeyboardAvoidingView>
       </SafeAreaView>
     </ThemedView>

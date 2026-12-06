@@ -34,7 +34,7 @@ Anyone can post, but every video must be tagged to a business. So a customer can
 3. **Payments and commission.** Nothing charges anyone yet. Each lead already records the video it came from and who posted it (`referrer_id`), which is what commission will be worked out from.
 4. **A web version** so a shared link opens in a browser.
 5. **An admin screen** for reports. For now reports are handled in the Supabase SQL editor (see the setup guide).
-6. **Real terms and a privacy policy.** The wording in `apps/mobile/src/app/terms.tsx` is a placeholder.
+6. **Real terms and a privacy policy.** The wording in `apps/mobile/src/components/terms-sheet.tsx` is a placeholder.
 7. **App Store build.** The app name, icon and bundle identifier (`uk.shopfront.app`) are placeholders.
 
 ## Getting started

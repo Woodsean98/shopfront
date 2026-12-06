@@ -1,8 +1,8 @@
-import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { TermsSheet } from '@/components/terms-sheet';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -21,6 +21,7 @@ export default function SettingsScreen() {
   const [town, setTown] = useState(profile?.town ?? '');
   const [blocked, setBlocked] = useState<{ id: string; display_name: string }[]>([]);
   const [busy, setBusy] = useState<'save' | 'delete' | null>(null);
+  const [showTerms, setShowTerms] = useState(false);
 
   const myId = profile?.id ?? null;
 
@@ -131,7 +132,8 @@ export default function SettingsScreen() {
           </View>
 
           <View style={styles.section}>
-            <Button title="Rules and terms" variant="secondary" onPress={() => router.push('/terms')} />
+            <Button title="Rules and terms" variant="secondary" onPress={() => setShowTerms(true)} />
+            <TermsSheet visible={showTerms} onClose={() => setShowTerms(false)} />
             <Button title="Sign out" variant="secondary" onPress={() => supabase.auth.signOut()} disabled={!!busy} />
             <ThemedText
               style={[styles.delete, { color: theme.danger }]}

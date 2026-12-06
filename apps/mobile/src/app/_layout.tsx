@@ -37,7 +37,6 @@ function AppStack() {
       <Stack.Protected guard={!session}>
         <Stack.Screen name="sign-in" options={{ headerShown: false }} />
       </Stack.Protected>
-      <Stack.Screen name="terms" options={{ title: 'Rules and terms', presentation: 'modal' }} />
     </Stack>
   );
 }

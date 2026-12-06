@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -6,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BusinessForm, businessIsReady, emptyBusiness } from '@/components/business-form';
 import { Button } from '@/components/button';
 import { ChoiceChips } from '@/components/choice-chips';
+import { TermsSheet } from '@/components/terms-sheet';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -25,6 +25,7 @@ export default function OnboardingScreen() {
   const [town, setTown] = useState('');
   const [business, setBusiness] = useState<BusinessInput>(emptyBusiness);
   const [busy, setBusy] = useState(false);
+  const [showTerms, setShowTerms] = useState(false);
 
   const ready = displayName.trim().length >= 2 && (kind === 'personal' || businessIsReady(business));
 
@@ -91,7 +92,7 @@ export default function OnboardingScreen() {
 
             <ThemedText type="small" themeColor="textSecondary">
               By continuing you agree to the{' '}
-              <ThemedText type="small" style={styles.link} onPress={() => router.push('/terms')}>
+              <ThemedText type="small" style={styles.link} onPress={() => setShowTerms(true)}>
                 rules and terms
               </ThemedText>
               . No abusive, misleading or illegal content. Videos that break the rules are removed.
@@ -99,6 +100,7 @@ export default function OnboardingScreen() {
 
             <Button title="Continue" onPress={finish} busy={busy} disabled={!ready} />
             <Button title="Sign out" variant="secondary" onPress={() => supabase.auth.signOut()} />
+            <TermsSheet visible={showTerms} onClose={() => setShowTerms(false)} />
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
