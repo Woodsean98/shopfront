@@ -110,7 +110,7 @@ select t.expect((select status = 'removed' from videos where author_id = '000000
 -- anon: can read live videos, cannot write
 begin; set local role anon;
 select t.expect((select count(*) from video_cards where status = 'live') = 1, 'anon sees live videos');
-select t.expect((select count(*) from leads) = 0, 'anon sees no leads');
+select t.expect_fail($$select count(*) from leads$$, 'anon cannot read leads at all');
 select t.expect_fail($$insert into profiles (display_name) values ('anon')$$, 'anon cannot create a profile');
 select t.expect_fail($$select public.delete_my_account()$$, 'anon cannot call delete_my_account');
 commit;

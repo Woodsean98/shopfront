@@ -23,6 +23,7 @@ grant usage on schema storage to anon, authenticated;
 grant all on storage.objects to anon, authenticated;
 create publication supabase_realtime;
 grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+-- Supabase projects created after May 2026 no longer hand out access to new tables
+-- and functions automatically, so the stand-in does not either. Every bit of access
+-- the app needs has to be granted in a migration.
+alter default privileges in schema public revoke execute on functions from public;

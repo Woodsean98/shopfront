@@ -5,7 +5,7 @@ This gets the app running on your own phone. It is the same routine as Solar Cer
 ## 1. Create the database (Supabase)
 
 1. At [supabase.com](https://supabase.com) click **New project**. Pick the **London (eu-west-2)** region. Save the database password somewhere safe. Use a new project, not the Solar Cert one.
-2. When the project is ready, open **SQL Editor**, click **New query**, paste in the whole of [`supabase/migrations/0001_init.sql`](../supabase/migrations/0001_init.sql) and click **Run**. You should see "Success".
+2. When the project is ready, open **SQL Editor**, click **New query**, paste in the whole of [`supabase/migrations/0001_init.sql`](../supabase/migrations/0001_init.sql) and click **Run**. You should see "Success". Then do the same with [`supabase/migrations/0002_grants.sql`](../supabase/migrations/0002_grants.sql). Run each file once, in that order.
 3. In the **Authentication** settings, find the **Email** sign-in provider and switch off **Confirm email** while you are testing. Otherwise every test account has to click a link in an email before it can sign in.
 4. Open **Project Settings → API** and copy the **Project URL** and the **anon public** key. You need both in the next step.
 

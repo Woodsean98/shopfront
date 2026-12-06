@@ -111,7 +111,8 @@ export async function createProfile(displayName: string, town: string): Promise<
   const { error } = await supabase
     .from('profiles')
     .insert({ display_name: displayName.trim(), town: town.trim() || null });
-  if (error) throw error;
+  // 23505 means the profile is already there (a second tap on Continue), which is fine.
+  if (error && error.code !== '23505') throw error;
 }
 
 export async function updateProfile(userId: string, displayName: string, town: string): Promise<void> {
@@ -144,7 +145,8 @@ function businessRow(input: BusinessInput) {
 
 export async function createBusiness(input: BusinessInput): Promise<void> {
   const { error } = await supabase.from('businesses').insert(businessRow(input));
-  if (error) throw error;
+  // 23505 means this login already has its business, so there is nothing more to do.
+  if (error && error.code !== '23505') throw error;
 }
 
 export async function updateBusiness(businessId: string, input: BusinessInput): Promise<void> {

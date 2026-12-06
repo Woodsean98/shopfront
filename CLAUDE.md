@@ -15,7 +15,7 @@ How the app is laid out:
 Rules:
 - Every video must be tagged to a business. Do not add a way to post without one.
 - People may only write the columns granted to them in the migration. Counts, the admin flag and a lead's referrer are set by the database, never by the app.
-- New tables need row level security and explicit column grants, plus a test in `supabase/tests/security.sql`.
+- New tables need row level security and explicit grants for every kind of access the app uses, including `select` (Supabase no longer grants anything automatically), plus a test in `supabase/tests/security.sql`.
 - Leads are private to the customer who sent them and the business they went to.
 - Anything where the public can post needs report and block to keep working. Apple requires it.
 - UK conventions: en-GB dates, British English in the UI.

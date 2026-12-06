@@ -31,6 +31,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .eq('owner_id', userId)
         .maybeSingle(),
     ]);
+    // A failure here would otherwise look exactly like "no profile yet", so make it visible.
+    if (profileResult.error) console.warn('Could not load profile:', profileResult.error.message);
+    if (businessResult.error) console.warn('Could not load business:', businessResult.error.message);
     setProfile((profileResult.data as Profile | null) ?? null);
     setBusiness((businessResult.data as Business | null) ?? null);
   }, []);
