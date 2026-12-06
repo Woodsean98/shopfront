@@ -1,0 +1,84 @@
+commit: 261032026df7d2fc34cdf766ccfdf1af68b0e7f4
+branch: claude/web-preview
+date: Sun Dec  6 09:18:58 UTC 2026
+
+===== install =====
+
+added 564 packages in 12s
+----- install exit code: 0 -----
+
+===== versions =====
+The following packages should be updated for best compatibility with the installed expo version:
+  @expo/ui@58.0.23 - expected version: ~58.1.0
+  expo@58.0.19 - expected version: ~58.1.1
+  expo-constants@58.0.13 - expected version: ~58.0.16
+  expo-font@58.0.10 - expected version: ~58.0.12
+  expo-glass-effect@58.0.5 - expected version: ~58.0.6
+  expo-image@58.0.17 - expected version: ~58.0.19
+  expo-linking@58.0.14 - expected version: ~58.0.17
+  expo-router@58.0.26 - expected version: ~58.0.34
+  expo-splash-screen@58.0.11 - expected version: ~58.0.15
+  expo-status-bar@58.0.4 - expected version: ~58.0.5
+  expo-symbols@58.0.4 - expected version: ~58.0.5
+  expo-system-ui@58.0.6 - expected version: ~58.0.7
+  expo-web-browser@58.0.6 - expected version: ~58.1.0
+  react-native@0.88.0 - expected version: 0.88.1
+  react-native-safe-area-context@5.10.1 - expected version: ~5.11.1
+  react-native-screens@4.30.0 - expected version: ~4.30.1
+Your project may not work correctly until you install the expected versions of the packages.
+Found outdated dependencies
+----- versions exit code: 1 -----
+
+===== typecheck =====
+----- typecheck exit code: 0 -----
+
+===== web-build =====
+
+Using (experimental) base path: /shopfront
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+Web Bundled 15081ms node_modules/expo-router/entry.js (915 modules)
+
+› Assets (18):
+node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)
+node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)
+node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)
+node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)
+node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png (364B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)
+node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)
+node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)
+node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)
+node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)
+node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)
+
+› web bundles (16):
+_expo/static/css/global-87fd0564cfa78f37afcb8d7603e15d75.css (397B)
+_expo/static/js/web/__common-4a6a879d26d2bc1947a850b45a5a728f.js (407KB)
+_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js (3.8KB)
+_expo/static/js/web/_layout-a1bc5c9b2c9ea8fddf65219be1063245.js (4.3KB)
+_expo/static/js/web/[id]-05e81bed7f94c87a8b5b8ef5ca8ba671.js (3KB)
+_expo/static/js/web/[id]-3c7b28b4530ae7a71468e62692c4759f.js (2.6KB)
+_expo/static/js/web/[id]-48df7889d5f5d8abc35e68698dc9376a.js (5KB)
+_expo/static/js/web/edit-business-b969c3a48f7f3261c01e1d257fcb05df.js (1.5KB)
+_expo/static/js/web/enquire-c941b652c656d9d40541a31bab5135d9.js (3.1KB)
+_expo/static/js/web/entry-5657278fecc76e0a9f6c4355b9ba53dd.js (1.1MB)
+_expo/static/js/web/index-1425d9668f24c4f759021377f90431f4.js (17KB)
+_expo/static/js/web/onboarding-394aac88c1a4fd78f31c09c823095716.js (3KB)
+_expo/static/js/web/post-826d6622805d2bdf2b9567f6a2453f9e.js (16KB)
+_expo/static/js/web/report-865dd815e3c6176faf51baad5792f0aa.js (2.5KB)
+_expo/static/js/web/settings-d1f069206be168e704d6df63c66e86b1.js (3.8KB)
+_expo/static/js/web/sign-in-ac5339970742ffa70650d3e2791eff0f.js (3.5KB)
+
+› Files (3):
+favicon.ico (15KB)
+index.html (1.7KB)
+metadata.json (49B)
+
+Exported: dist
+----- web-build exit code: 0 -----
+
+RESULT: PASSED
